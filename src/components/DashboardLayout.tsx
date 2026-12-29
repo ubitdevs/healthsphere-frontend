@@ -265,7 +265,7 @@ export default function DashboardLayout({ children, role }: { children: React.Re
   const activeNavItem = allLinks.find((l) => l.to === location.pathname);
 
   return (
-    <div className="min-h-screen bg-[#edf1f5] flex">
+    <div className="min-h-[100dvh] bg-[#edf1f5] flex overflow-x-clip">
       {/* Mobile overlay */}
       <AnimatePresence>
         {sidebarOpen && (
@@ -282,7 +282,7 @@ export default function DashboardLayout({ children, role }: { children: React.Re
 
       {/* Refined Architectural Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 start-0 z-50 h-screen w-[256px] bg-[#f7f9fb] border-e border-slate-200/90 flex flex-col shrink-0 transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 start-0 z-50 h-[100dvh] w-[min(272px,84vw)] lg:w-[256px] bg-[#f7f9fb] border-e border-slate-200/90 flex flex-col shrink-0 transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full rtl:translate-x-full lg:translate-x-0 lg:rtl:translate-x-0'
         }`}
       >
@@ -400,18 +400,23 @@ export default function DashboardLayout({ children, role }: { children: React.Re
       {/* Main Content Workspace */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Clean Solid Top Bar */}
-        <header className="h-16 bg-white border-b border-slate-200/90 flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 sticky top-0 z-30 shrink-0">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="min-h-16 bg-white border-b border-slate-200/90 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8 sticky top-0 z-30 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              className="lg:hidden p-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shrink-0"
               onClick={() => setSidebarOpen(true)}
             >
               <Menu className="w-4 h-4" />
             </button>
+            {activeNavItem && (
+              <span className="sm:hidden text-sm font-semibold text-slate-900 truncate">
+                {t(navLabelKeys[activeNavItem.label] || activeNavItem.label, { defaultValue: activeNavItem.label })}
+              </span>
+            )}
             <div className="hidden sm:flex items-center gap-2 text-xs text-slate-500 min-w-0">
-              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-1 font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-slate-100 border border-slate-200/80 px-2.5 py-1 font-semibold text-slate-700 shrink-0">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#0f766e]" />
                 {portalName}
               </span>
@@ -426,7 +431,7 @@ export default function DashboardLayout({ children, role }: { children: React.Re
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <LanguageSwitcher />
             <Link
               to={notifLink}
@@ -445,7 +450,7 @@ export default function DashboardLayout({ children, role }: { children: React.Re
               to={chatLink}
               aria-label={chatTitle}
               title={chatTitle}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0f766e] text-white hover:bg-[#115e59] transition-colors text-xs font-semibold shadow-sm"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-[#0f766e] text-white hover:bg-[#115e59] transition-colors text-xs font-semibold shadow-sm"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span className="hidden md:inline">{chatTitle}</span>
@@ -454,8 +459,8 @@ export default function DashboardLayout({ children, role }: { children: React.Re
         </header>
 
         {/* Main Scrollable Canvas */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
-          <div className="max-w-[1380px] mx-auto w-full">
+        <main className="flex-1 p-3 sm:p-5 lg:p-8 overflow-y-auto overflow-x-clip">
+          <div className="max-w-[1440px] 2xl:max-w-[1600px] mx-auto w-full min-w-0">
             <ErrorBoundary level="section">{children}</ErrorBoundary>
           </div>
         </main>

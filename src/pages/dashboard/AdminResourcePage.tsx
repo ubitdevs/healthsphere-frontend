@@ -355,7 +355,7 @@ export default function AdminResourcePage({ resource }: { resource: AdminResourc
 
         <div className="card !p-0 overflow-hidden">
           <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div className="relative flex-1 min-w-[200px] max-w-sm">
+            <div className="relative flex-1 min-w-0 w-full sm:min-w-[200px] sm:max-w-sm">
               <Search className="w-4 h-4 absolute start-3 top-1/2 -translate-y-1/2 text-slate-400" />
               <input
                 aria-label={t('common.search')}
@@ -406,7 +406,7 @@ export default function AdminResourcePage({ resource }: { resource: AdminResourc
             </div>
           )}
 
-          <div className="px-4 py-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+          <div className="px-4 py-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <span>{total} records · Page {page} of {totalPages || 1}</span>
             <div className="flex items-center gap-2">
               <button

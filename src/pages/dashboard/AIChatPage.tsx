@@ -233,7 +233,7 @@ export default function AIChatPage() {
 
   return (
     <DashboardLayout role={role}>
-      <div className="relative flex h-[calc(100vh-8rem)] min-h-[520px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-surface">
+      <div className="relative flex h-[calc(100dvh-7rem)] sm:h-[calc(100dvh-8.5rem)] min-h-[380px] sm:min-h-[480px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-surface">
         {/* ── Conversation History Sidebar ── */}
         <aside
           className={`${historyOpen ? 'absolute inset-y-0 start-0 z-20 flex' : 'hidden'} lg:static lg:flex w-72 shrink-0 flex-col border-e border-slate-200/90 bg-slate-50`}

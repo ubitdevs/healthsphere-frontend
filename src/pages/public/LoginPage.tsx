@@ -414,7 +414,7 @@ export default function LoginPage() {
             </div>
 
             {/* 1-Click Demo Portals */}
-            <div className="grid grid-cols-3 gap-2 mb-3.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mb-3.5">
               {[
                 { email: 'patient@demo.com', label: t('roles.patient'), icon: User },
                 { email: 'clinician@demo.com', label: t('roles.clinician'), icon: Stethoscope },

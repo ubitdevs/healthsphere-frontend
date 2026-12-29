@@ -205,7 +205,7 @@ export default function PatientOverview() {
         </motion.div>
 
         {/* ── Precision KPI Cards ── */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[
             { label: t('pages.patientOverview.conditions'), value: conditions.length, icon: Activity, color: 'text-amber-700 bg-amber-50 border-amber-200/70', link: null },
             { label: t('pages.patientOverview.allergies'), value: allergies.length, icon: AlertTriangle, color: 'text-rose-700 bg-rose-50 border-rose-200/70', link: null },

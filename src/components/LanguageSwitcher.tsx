@@ -13,7 +13,7 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
         value={language}
         onChange={(value) => void i18n.changeLanguage(value)}
         nowrap
-        className="!w-auto min-w-[116px] !px-3 !py-2 text-sm whitespace-nowrap"
+        className="!w-auto min-w-[92px] sm:min-w-[116px] !px-2.5 sm:!px-3 !py-1.5 sm:!py-2 text-xs sm:text-sm whitespace-nowrap"
         options={[
           { value: 'en', label: 'English' },
           { value: 'ur', label: 'اردو' },

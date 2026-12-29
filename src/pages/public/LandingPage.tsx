@@ -259,7 +259,7 @@ export default function LandingPage() {
 
                 {heroTab === 'clinician' && (
                   <div className="space-y-3">
-                    <div className="grid grid-cols-3 gap-2.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                       {[
                         { label: 'Active Roster', val: '12', sub: 'Patients' },
                         { label: 'OCR Digitized', val: '100%', sub: 'Records' },
