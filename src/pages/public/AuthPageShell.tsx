@@ -4,31 +4,35 @@ import { HeartPulse } from 'lucide-react';
 import { motion } from 'framer-motion';
 import LanguageSwitcher from '../../components/LanguageSwitcher';
 
-/** Centered layout in the LoginPage style, shared by the password pages. */
+/** Centered luminous daylight layout shared by password recovery pages. */
 export default function AuthPageShell({ title, description, children }: {
   title: string;
   description: string;
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50/70 p-6">
-      <div className="absolute right-4 top-4 z-10">
+    <div className="relative min-h-screen flex flex-col items-center justify-center bg-luminous-mesh bg-clinical-dots px-4 pt-20 pb-8 sm:p-6">
+      <div className="absolute end-4 top-4 z-50">
         <LanguageSwitcher />
       </div>
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-        className="w-full max-w-md rounded-3xl border border-white/80 bg-white/90 p-7 sm:p-9 shadow-[0_24px_70px_-35px_rgba(15,23,42,0.28)] backdrop-blur-sm"
+        transition={{ duration: 0.25 }}
+        className="w-full max-w-md rounded-3xl border border-slate-200/85 bg-white p-7 sm:p-8 shadow-elevated"
       >
-        <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2">
-            <HeartPulse className="w-8 h-8 text-teal-600" />
-            <span className="text-xl font-bold">Health<span className="text-teal-600">Sphere</span></span>
+        <div className="text-center mb-7">
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <span className="w-9 h-9 rounded-xl bg-[#0f766e] flex items-center justify-center shadow-sm">
+              <HeartPulse className="w-5 h-5 text-white" />
+            </span>
+            <span className="font-display text-lg font-extrabold text-slate-900">
+              Health<span className="text-teal-600">Sphere</span>
+            </span>
           </Link>
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">{title}</h2>
-        <p className="text-sm text-gray-500 mb-6">{description}</p>
+        <h2 className="font-display text-2xl font-bold text-slate-900 mb-1.5">{title}</h2>
+        <p className="text-sm text-slate-500 mb-6">{description}</p>
         {children}
       </motion.div>
     </div>

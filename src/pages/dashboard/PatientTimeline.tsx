@@ -6,6 +6,7 @@ import { patientsApi } from '../../api/endpoints';
 import { Activity, FileText, Stethoscope, Syringe, Pill, Camera, NotebookPen, Building, AlertTriangle } from 'lucide-react';
 import LoadingSkeleton from '../../components/LoadingSkeleton';
 import { useTranslation } from 'react-i18next';
+import { formatEnumLabel } from '../../utils/formatters';
 
 const typeIcons: Record<string, any> = {
   visit: Stethoscope,
@@ -20,7 +21,7 @@ const typeColors: Record<string, string> = {
   visit: 'text-blue-600 bg-blue-50',
   prescription: 'text-purple-600 bg-purple-50',
   imaging: 'text-orange-600 bg-orange-50',
-  note: 'text-gray-600 bg-gray-100',
+  note: 'text-slate-600 bg-slate-100',
   surgery: 'text-red-600 bg-red-50',
   vaccination: 'text-green-600 bg-green-50',
 };
@@ -84,12 +85,12 @@ export default function PatientTimeline() {
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-200" />
+          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-slate-200" />
 
           <div className="space-y-6">
             {timeline.map((event: any) => {
               const Icon = typeIcons[event.type] || FileText;
-              const colorClass = typeColors[event.type] || 'text-gray-600 bg-gray-50';
+              const colorClass = typeColors[event.type] || 'text-slate-600 bg-slate-50';
 
               return (
                 <div key={event.id} className="relative pl-14">
@@ -98,29 +99,29 @@ export default function PatientTimeline() {
                     <Icon className="w-3 h-3" />
                   </div>
 
-                  <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+                  <div className="rounded-2xl border border-slate-200/90 bg-white shadow-surface p-5 hover:shadow-elevated transition-shadow">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
                       <div className="flex items-center gap-2">
-                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium capitalize ${colorClass}`}>
-                          {event.type}
+                        <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${colorClass}`}>
+                          {formatEnumLabel(event.type)}
                         </span>
-                        <span className="text-sm text-gray-500">
+                        <span className="text-sm text-slate-500">
                           {new Date(event.date).toLocaleDateString('en-US', {
                             year: 'numeric', month: 'long', day: 'numeric',
                           })}
                         </span>
                       </div>
                       {event.facility && (
-                        <div className="flex items-center gap-1 text-xs text-gray-500">
+                        <div className="flex items-center gap-1 text-xs text-slate-500">
                           <Building className="w-3 h-3" />
                           {event.facility.name}
                         </div>
                       )}
                     </div>
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">{event.title}</h3>
-                    <p className="text-sm text-gray-700 leading-relaxed">{event.content}</p>
+                    <h3 className="text-lg font-semibold text-slate-900 mb-2">{event.title}</h3>
+                    <p className="text-sm text-slate-700 leading-relaxed">{event.content}</p>
                     {event.clinician && (
-                      <div className="mt-3 pt-3 border-t border-gray-100 text-xs text-gray-500">
+                      <div className="mt-3 pt-3 border-t border-slate-100 text-xs text-slate-500">
                         {t('coverage.appointments.clinician')}: {event.clinician}
                       </div>
                     )}
@@ -132,8 +133,8 @@ export default function PatientTimeline() {
 
           {timeline.length === 0 && !error && (
             <div className="text-center py-16">
-              <FileText className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500">{t('coverage.empty.timeline')}</p>
+              <FileText className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+              <p className="text-slate-500">{t('coverage.empty.timeline')}</p>
             </div>
           )}
         </div>

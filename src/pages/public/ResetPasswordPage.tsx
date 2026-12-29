@@ -6,7 +6,7 @@ import { authApi } from '../../api/endpoints';
 import AuthPageShell from './AuthPageShell';
 import { authErrorMessage } from './authError';
 
-const inputClass = 'w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all bg-white text-sm';
+const inputClass = 'w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 focus:border-teal-500 focus:ring-2 focus:ring-teal-100 outline-none transition-all bg-white text-sm';
 
 export default function ResetPasswordPage() {
   const { t } = useTranslation();
@@ -65,9 +65,9 @@ export default function ResetPasswordPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           {fields.map((field) => (
             <div key={field.label}>
-              <label className="block text-sm font-medium text-gray-700 mb-1.5">{field.label}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1.5">{field.label}</label>
               <div className="relative">
-                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+                <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
                   type="password"
                   autoComplete="new-password"
@@ -82,7 +82,7 @@ export default function ResetPasswordPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-teal-600 text-white py-3 rounded-xl font-semibold hover:bg-teal-700 transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+            className="btn-primary w-full justify-center py-3 text-sm disabled:opacity-50"
           >
             {loading ? t('publicPages.login.pleaseWait') : (<>{t('passwordReset.resetButton')}<ArrowRight className="w-4 h-4" /></>)}
           </button>

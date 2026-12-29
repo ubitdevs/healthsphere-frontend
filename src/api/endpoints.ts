@@ -10,8 +10,12 @@ export const authApi = {
     fullName?: string;
     dob?: string;
     gender?: string;
+    city?: string;
     specialty?: string;
     facilityName?: string;
+    consultationFee?: number;
+    licenseNo?: string;
+    bio?: string;
   }) => api.post('/auth/register', data),
   me: () => api.get('/auth/me'),
   refresh: (refreshToken: string) => api.post('/auth/refresh', { refreshToken }),
@@ -28,6 +32,9 @@ export const patientsApi = {
   timeline: (id: string) => api.get(`/patients/${id}/timeline`),
   labResults: (id: string, params?: any) =>
     api.get(`/patients/${id}/lab-results`, { params }),
+  createLabResult: (id: string, data: any) =>
+    api.post(`/patients/${id}/lab-results`, data),
+  deleteLabResult: (labId: string) => api.delete(`/lab-results/${labId}`),
   insights: (id: string) => api.get(`/patients/${id}/insights`),
   generateInsights: (id: string) =>
     api.post(`/patients/${id}/insights/generate`),
@@ -36,10 +43,29 @@ export const patientsApi = {
     api.patch(`/patients/${patientId}/consents`, { facilityId, granted }),
 };
 
+export const recordsApi = {
+  list: (patientId: string, params?: any) =>
+    api.get(`/patients/${patientId}/records`, { params }),
+  create: (patientId: string, data: any) =>
+    api.post(`/patients/${patientId}/records`, data),
+  get: (id: string) => api.get(`/records/${id}`),
+  update: (id: string, data: any) => api.patch(`/records/${id}`, data),
+  remove: (id: string) => api.delete(`/records/${id}`),
+};
+
+export const vitalsApi = {
+  list: (patientId: string, params?: any) =>
+    api.get(`/patients/${patientId}/vitals`, { params }),
+  create: (patientId: string, data: any) =>
+    api.post(`/patients/${patientId}/vitals`, data),
+  remove: (id: string) => api.delete(`/vitals/${id}`),
+};
+
 export const appointmentsApi = {
-  list: () => api.get('/appointments'),
+  list: () => api.get('/appointments', { params: { limit: 100 } }),
   pendingCount: () => api.get('/appointments/pending-count'),
   create: (data: any) => api.post('/appointments', data),
+  autoBook: (data: any) => api.post('/appointments/auto-book', data, { timeout: 25000 }),
   update: (id: string, data: any) => api.patch(`/appointments/${id}`, data),
 };
 
@@ -50,12 +76,21 @@ export const documentsApi = {
     }),
   list: (patientId: string) => api.get(`/patients/${patientId}/documents`),
   get: (id: string) => api.get(`/documents/${id}`),
+  getFile: (id: string) => api.get(`/documents/${id}/file`, { responseType: 'blob' }),
   runOcr: (id: string) => api.post(`/documents/${id}/ocr`),
   remove: (id: string) => api.delete(`/documents/${id}`),
 };
 
 export const cliniciansApi = {
-  list: () => api.get('/clinicians'),
+  list: (params?: any) => api.get('/clinicians', { params }),
+  metadata: () => api.get('/clinicians/metadata'),
+  match: (data: any) => api.post('/clinicians/match', data, { timeout: 25000 }),
+  slots: (id: string, date?: string) => api.get(`/clinicians/${id}/slots`, { params: date ? { date } : undefined }),
+  get: (id: string) => api.get(`/clinicians/${id}`),
+  updateMe: (data: any) => api.patch('/clinicians/me', data),
+  addReview: (id: string, data: { rating: number; comment?: string; appointmentId?: string }) =>
+    api.post(`/clinicians/${id}/reviews`, data),
+  earnings: (id: string) => api.get(`/clinicians/${id}/earnings`),
   getPatients: (id: string, params?: any) =>
     api.get(`/clinicians/${id}/patients`, { params }),
   addNote: (patientId: string, noteText: string) =>
@@ -75,16 +110,17 @@ export const medicationsApi = {
     api.patch(`/medication-reminders/${id}`, data),
   deleteReminder: (id: string) => api.delete(`/medication-reminders/${id}`),
   checkInteractions: (medications: string[]) =>
-    api.post('/medications/check-interactions', { medications }),
+    api.post('/medications/check-interactions', { medications }, { timeout: 25000 }),
 };
 
 export const symptomsApi = {
   list: (patientId: string) =>
     api.get(`/patients/${patientId}/symptoms`, { params: { limit: 100 } }),
   create: (patientId: string, data: any) =>
-    api.post(`/patients/${patientId}/symptoms`, data),
+    api.post(`/patients/${patientId}/symptoms`, data, { timeout: 25000 }),
+  remove: (id: string) => api.delete(`/symptoms/${id}`),
   analysis: (patientId: string) =>
-    api.get(`/patients/${patientId}/symptoms/analysis`),
+    api.get(`/patients/${patientId}/symptoms/analysis`, { timeout: 25000 }),
 };
 
 export const reportsApi = {
@@ -92,7 +128,10 @@ export const reportsApi = {
     api.get(`/patients/${patientId}/reports`, { params: { limit: 100 } }),
   get: (id: string) => api.get(`/reports/${id}`),
   create: (patientId: string, type: string) =>
-    api.post(`/patients/${patientId}/reports`, {}, { params: { type } }),
+    api.post(`/patients/${patientId}/reports`, {}, { params: { type }, timeout: 25000 }),
+  remove: (id: string) => api.delete(`/reports/${id}`),
+  downloadPdf: (id: string) =>
+    api.get(`/reports/${id}/pdf`, { responseType: 'blob' }),
 };
 
 export const notificationsApi = {
@@ -104,11 +143,19 @@ export const notificationsApi = {
 
 export const facilitiesApi = {
   list: () => api.get('/facilities', { params: { limit: 100 } }),
+  create: (data: any) => api.post('/facilities', data),
+  update: (id: string, data: any) => api.patch(`/facilities/${id}`, data),
+  setStatus: (id: string, isActive: boolean) => api.patch(`/facilities/${id}/status`, { isActive }),
+};
+
+export const contactApi = {
+  info: () => api.get('/contact/info'),
+  submit: (data: { name: string; email: string; organization: string; message: string }) =>
+    api.post('/contact', data),
 };
 
 export const aiApi = {
   chat: (data: { message: string; sessionId?: string }) =>
-    // AI replies can take longer than the default timeout
     api.post('/ai/chat', data, { timeout: 45000 }),
   sessions: () => api.get('/ai/sessions', { params: { limit: 100 } }),
   messages: (sessionId: string) =>
@@ -117,6 +164,17 @@ export const aiApi = {
 
 export const adminApi = {
   metrics: () => api.get('/admin/metrics'),
+  platformSettings: () => api.get('/admin/platform-settings'),
+  updatePlatformSettings: (data: any) => api.patch('/admin/platform-settings', data),
+  commissions: (params?: any) => api.get('/admin/commissions', { params }),
+  settleCommission: (id: string, settlementNote?: string) =>
+    api.patch(`/admin/commissions/${id}/settle`, { settlementNote }),
+  setUserStatus: (id: string, isActive: boolean) =>
+    api.patch(`/admin/users/${id}/status`, { isActive }),
+  setClinicianCommission: (id: string, commissionRateOverride: number | null) =>
+    api.patch(`/admin/clinicians/${id}/commission`, { commissionRateOverride }),
+  updateContactMessageStatus: (id: string, status: string) =>
+    api.patch(`/admin/contact-messages/${id}`, { status }),
   resource: (resource: string, params?: any) =>
     api.get(`/admin/resources/${resource}`, { params }),
 };

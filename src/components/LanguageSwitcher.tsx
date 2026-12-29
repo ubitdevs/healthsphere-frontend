@@ -6,13 +6,14 @@ export default function LanguageSwitcher({ className = '' }: { className?: strin
   const language = i18n.resolvedLanguage?.startsWith('ur') ? 'ur' : 'en';
 
   return (
-    <label className={`inline-flex items-center gap-2 text-sm text-gray-600 ${className}`}>
+    <label className={`inline-flex items-center gap-2 text-sm text-slate-600 shrink-0 ${className}`}>
       <span className="sr-only">{t('language.label')}</span>
       <SelectField
         ariaLabel={t('language.label')}
         value={language}
         onChange={(value) => void i18n.changeLanguage(value)}
-        className="!w-auto !px-3 !py-2 text-sm"
+        nowrap
+        className="!w-auto min-w-[116px] !px-3 !py-2 text-sm whitespace-nowrap"
         options={[
           { value: 'en', label: 'English' },
           { value: 'ur', label: 'اردو' },

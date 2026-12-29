@@ -7,10 +7,12 @@ interface Props {
   labelId?: string;
   ariaLabel?: string;
   value: string;
+  placeholder?: string;
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
   className?: string;
   containerClassName?: string;
+  nowrap?: boolean;
   disabled?: boolean;
   required?: boolean;
 }
@@ -19,10 +21,12 @@ export default function SelectField({
   labelId,
   ariaLabel,
   value,
+  placeholder,
   options,
   onChange,
   className = '',
   containerClassName = '',
+  nowrap = false,
   disabled = false,
   required = false,
 }: Props) {
@@ -105,12 +109,18 @@ export default function SelectField({
         onKeyUp={(e) => e.key === ' ' && e.preventDefault()}
         onBlur={close}
       >
-        <span className="min-w-0 break-words whitespace-normal text-start">{selected?.label ?? ' '}</span>
-        <ChevronDown className={`w-4 h-4 shrink-0 text-gray-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <span
+          className={`min-w-0 text-start ${
+            nowrap ? 'whitespace-nowrap' : 'truncate'
+          } ${!selected && placeholder ? 'text-slate-400' : ''}`}
+        >
+          {selected?.label ?? placeholder ?? '\u00A0'}
+        </span>
+        <ChevronDown className={`w-4 h-4 shrink-0 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
-        <ul id={`${id}-list`} role="listbox" aria-labelledby={labelId} className={`${popupClass} w-full max-h-60 overflow-auto p-1.5 space-y-0.5`}>
+        <ul id={`${id}-list`} role="listbox" aria-labelledby={labelId} className={`${popupClass} min-w-full w-max max-w-[min(22rem,90vw)] max-h-60 overflow-auto p-1.5 space-y-0.5`}>
           {options.map((option, index) => {
             const isSelected = option.value === value;
             return (
@@ -121,12 +131,12 @@ export default function SelectField({
                 aria-selected={isSelected}
                 className={`flex items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-sm cursor-pointer transition-colors duration-150 ${
                   index === activeIndex ? 'bg-teal-50' : ''
-                } ${isSelected ? 'font-semibold text-teal-700' : 'text-gray-700'}`}
+                } ${isSelected ? 'font-semibold text-teal-700' : 'text-slate-700'}`}
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => setActiveIndex(index)}
                 onClick={() => choose(index)}
               >
-                <span className="min-w-0 break-words whitespace-normal">{option.label}</span>
+                <span className={nowrap ? 'whitespace-nowrap' : 'min-w-0 whitespace-normal'}>{option.label}</span>
                 {isSelected && <Check className="w-4 h-4 shrink-0 text-teal-600" />}
               </li>
             );

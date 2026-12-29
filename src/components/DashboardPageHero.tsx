@@ -7,20 +7,29 @@ type DashboardPageHeroProps = {
   className?: string;
 };
 
-export default function DashboardPageHero({ title, subtitle, actions, className = '' }: DashboardPageHeroProps) {
+export default function DashboardPageHero({
+  title,
+  subtitle,
+  actions,
+  className = '',
+}: DashboardPageHeroProps) {
   return (
     <section
-      className={`relative z-10 isolate min-w-0 rounded-2xl bg-gradient-to-br from-teal-700 via-teal-700 to-cyan-800 px-5 py-5 text-white shadow-lg shadow-teal-900/10 sm:px-7 sm:py-6 ${className}`}
+      className={`relative z-10 min-w-0 rounded-2xl border border-slate-200/90 bg-white px-6 py-5 sm:px-7 shadow-surface ${className}`}
       aria-label={title}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-2xl">
-        <div className="absolute -right-10 -top-16 h-48 w-48 rounded-full bg-white/[0.07]" />
-        <div className="absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-cyan-300/[0.08]" />
-      </div>
-      <div className="relative z-10 max-w-3xl text-start">
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-        <p className="mt-1.5 text-sm leading-relaxed text-teal-50/90 sm:text-base">{subtitle}</p>
-        {actions && <div className="dashboard-hero-actions mt-4 flex flex-wrap items-center gap-2">{actions}</div>}
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0 max-w-3xl text-start">
+          <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+            {title}
+          </h1>
+          <p className="mt-1 text-sm leading-relaxed text-slate-500">{subtitle}</p>
+        </div>
+        {actions && (
+          <div className="dashboard-hero-actions flex flex-wrap items-center gap-2.5 shrink-0">
+            {actions}
+          </div>
+        )}
       </div>
     </section>
   );

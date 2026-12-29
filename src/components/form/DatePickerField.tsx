@@ -17,8 +17,8 @@ const placeholder = inputFormat
   .map((part) => ({ day: 'dd', month: 'mm', year: 'yyyy' } as Record<string, string>)[part.type] ?? part.value)
   .join('');
 
-const navClass = 'w-9 h-9 shrink-0 flex items-center justify-center rounded-lg text-gray-500 transition-colors hover:bg-teal-50 hover:text-teal-700 focus-visible:ring-2 focus-visible:ring-teal-500 outline-none disabled:invisible';
-const headingClass = 'flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-teal-50 hover:text-teal-700 focus-visible:ring-2 focus-visible:ring-teal-500 outline-none';
+const navClass = 'w-9 h-9 shrink-0 flex items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-teal-50 hover:text-teal-700 focus-visible:ring-2 focus-visible:ring-teal-500 outline-none disabled:invisible';
+const headingClass = 'flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-teal-50 hover:text-teal-700 focus-visible:ring-2 focus-visible:ring-teal-500 outline-none';
 const footerClass = 'rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-teal-500 outline-none';
 const cellClass = (selected: boolean, other: string) =>
   `rounded-lg text-sm transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-1 ${
@@ -135,25 +135,25 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
         className={triggerClass(open)}
         onClick={toggle}
       >
-        <span id={`${id}-value`} dir="ltr" className={selected ? '' : 'text-gray-400'}>
+        <span id={`${id}-value`} dir="ltr" className={selected ? '' : 'text-slate-400'}>
           {selected ? inputFormat.format(selected) : placeholder}
         </span>
       </button>
 
       {open && (
         <div ref={dialogRef} role="dialog" aria-labelledby={labelId}className={`${popupClass} w-full max-w-[20rem] p-3`}>
-          <div className="flex items-center justify-between gap-1 pb-3 mb-3 border-b border-gray-100">
+          <div className="flex items-center justify-between gap-1 pb-3 mb-3 border-b border-slate-100">
             <button type="button" className={navClass} disabled={view === 'years'} aria-label={stepLabel(-1)} onClick={() => setCursor(step(-1))}>
               <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <div className="flex items-center gap-1">
               <button type="button" className={headingClass} aria-expanded={view === 'months'} onClick={() => showView('months')}>
                 {text(cursor, { month: 'long' })}
-                <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
               <button type="button" className={headingClass} aria-expanded={view === 'years'} onClick={() => showView('years')}>
                 {cursor.getFullYear()}
-                <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
             </div>
             <button type="button" className={navClass} disabled={view === 'years'} aria-label={stepLabel(1)} onClick={() => setCursor(step(1))}>
@@ -165,7 +165,7 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
             <>
               <div className="grid grid-cols-7 mb-1" aria-hidden="true">
                 {days.slice(0, 7).map((day) => (
-                  <span key={day.getDay()} className="text-center text-xs font-medium text-gray-400">
+                  <span key={day.getDay()} className="text-center text-xs font-medium text-slate-400">
                     {locale === 'ur-PK' ? text(day, { weekday: 'narrow' }) : text(day, { weekday: 'short' }).slice(0, 2)}
                   </span>
                 ))}
@@ -177,7 +177,7 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
                   const isToday = isSameDay(day, today);
                   const tone = isToday
                     ? 'text-teal-700 font-semibold ring-1 ring-inset ring-teal-300'
-                    : isSameMonth(day, cursor) ? 'text-gray-700' : 'text-gray-300';
+                    : isSameMonth(day, cursor) ? 'text-slate-700' : 'text-slate-300';
                   return (
                     <button
                       key={day.toISOString()}
@@ -208,7 +208,7 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
                     ref={isCurrent ? activeRef : undefined}
                     type="button"
                     aria-pressed={isCurrent}
-                    className={`py-3 ${cellClass(isCurrent, 'text-gray-700')}`}
+                    className={`py-3 ${cellClass(isCurrent, 'text-slate-700')}`}
                     onClick={() => { moveTo(setMonth(cursor, month)); setView('days'); }}
                   >
                     {text(new Date(2000, month, 1), { month: 'short' })}
@@ -228,7 +228,7 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
                     ref={isCurrent ? activeRef : undefined}
                     type="button"
                     aria-pressed={isCurrent}
-                    className={`py-2 ${cellClass(isCurrent, 'text-gray-700')}`}
+                    className={`py-2 ${cellClass(isCurrent, 'text-slate-700')}`}
                     // Months come next, so a birth date takes three picks
                     onClick={() => { moveTo(setYear(cursor, year)); setView('months'); }}
                   >
@@ -239,8 +239,8 @@ export default function DatePickerField({ labelId, value, onChange }: Props) {
             </div>
           )}
 
-          <div className="flex items-center justify-between pt-3 mt-3 border-t border-gray-100">
-            <button type="button" className={`${footerClass} text-gray-500 hover:bg-gray-100`} onClick={() => finish('')}>
+          <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
+            <button type="button" className={`${footerClass} text-slate-500 hover:bg-slate-100`} onClick={() => finish('')}>
               {t('publicPages.login.clearDate')}
             </button>
             <button type="button" className={`${footerClass} text-teal-600 hover:bg-teal-50 capitalize`} onClick={() => finish(format(today, 'yyyy-MM-dd'))}>

@@ -10,8 +10,10 @@ import Footer from './components/Footer';
 import LandingPage from './pages/public/LandingPage';
 import FeaturesPage from './pages/public/FeaturesPage';
 import HowItWorksPage from './pages/public/HowItWorksPage';
+import PricingPage from './pages/public/PricingPage';
 import AboutPage from './pages/public/AboutPage';
 import ContactPage from './pages/public/ContactPage';
+import LegalInfoPage from './pages/public/LegalInfoPage';
 import LoginPage from './pages/public/LoginPage';
 import ForgotPasswordPage from './pages/public/ForgotPasswordPage';
 import ResetPasswordPage from './pages/public/ResetPasswordPage';
@@ -23,6 +25,7 @@ import PatientLabs from './pages/dashboard/PatientLabs';
 import PatientInsights from './pages/dashboard/PatientInsights';
 import PatientDocuments from './pages/dashboard/PatientDocuments';
 import PatientAppointments from './pages/dashboard/PatientAppointments';
+import FindDoctorPage from './pages/dashboard/FindDoctorPage';
 import PatientSettings from './pages/dashboard/PatientSettings';
 import AIChatPage from './pages/dashboard/AIChatPage';
 import MedicationsPage from './pages/dashboard/MedicationsPage';
@@ -64,9 +67,10 @@ export default function App() {
             <Route path="/" element={<PublicLayout><LandingPage /></PublicLayout>} />
             <Route path="/features" element={<PublicLayout><FeaturesPage /></PublicLayout>} />
             <Route path="/how-it-works" element={<PublicLayout><HowItWorksPage /></PublicLayout>} />
-            <Route path="/pricing" element={<PublicLayout><LandingPage /></PublicLayout>} />
+            <Route path="/pricing" element={<PublicLayout><PricingPage /></PublicLayout>} />
             <Route path="/about" element={<PublicLayout><AboutPage /></PublicLayout>} />
             <Route path="/contact" element={<PublicLayout><ContactPage /></PublicLayout>} />
+            <Route path="/legal/:topic" element={<PublicLayout><LegalInfoPage /></PublicLayout>} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />
             <Route path="/reset-password" element={<ResetPasswordPage />} />
@@ -78,6 +82,7 @@ export default function App() {
             <Route path="/dashboard/patient/insights" element={<ProtectedRoute roles={['patient']}><PatientInsights /></ProtectedRoute>} />
             <Route path="/dashboard/patient/chat" element={<ProtectedRoute roles={['patient']}><AIChatPage /></ProtectedRoute>} />
             <Route path="/dashboard/patient/documents" element={<ProtectedRoute roles={['patient']}><PatientDocuments /></ProtectedRoute>} />
+            <Route path="/dashboard/patient/find-doctor" element={<ProtectedRoute roles={['patient']}><FindDoctorPage /></ProtectedRoute>} />
             <Route path="/dashboard/patient/appointments" element={<ProtectedRoute roles={['patient']}><PatientAppointments /></ProtectedRoute>} />
             <Route path="/dashboard/patient/medications" element={<ProtectedRoute roles={['patient']}><MedicationsPage /></ProtectedRoute>} />
             <Route path="/dashboard/patient/symptoms" element={<ProtectedRoute roles={['patient']}><SymptomsPage /></ProtectedRoute>} />
@@ -105,6 +110,9 @@ export default function App() {
             <Route path="/dashboard/admin/documents" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="documents" /></ProtectedRoute>} />
             <Route path="/dashboard/admin/insights" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="insights" /></ProtectedRoute>} />
             <Route path="/dashboard/admin/appointments" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="appointments" /></ProtectedRoute>} />
+            <Route path="/dashboard/admin/commissions" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="commissions" /></ProtectedRoute>} />
+            <Route path="/dashboard/admin/contact-messages" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="contact-messages" /></ProtectedRoute>} />
+            <Route path="/dashboard/admin/chat" element={<ProtectedRoute roles={['admin']}><AIChatPage /></ProtectedRoute>} />
             <Route path="/dashboard/admin/chat-sessions" element={<ProtectedRoute roles={['admin']}><AdminResourcePage resource="chat-sessions" /></ProtectedRoute>} />
             <Route path="/dashboard/admin/notifications" element={<ProtectedRoute roles={['admin']}><NotificationsPage /></ProtectedRoute>} />
             <Route path="/dashboard/admin/settings" element={<ProtectedRoute roles={['admin']}><PatientSettings /></ProtectedRoute>} />

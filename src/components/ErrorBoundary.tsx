@@ -6,6 +6,7 @@ import { AlertTriangle } from 'lucide-react';
 interface ErrorBoundaryProps {
   children: ReactNode;
   level?: 'page' | 'section' | 'widget';
+  className?: string;
 }
 
 interface ErrorBoundaryState {
@@ -39,7 +40,7 @@ class Boundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
       );
     }
 
-    return <div key={this.state.resetKey}>{this.props.children}</div>;
+    return <div key={this.state.resetKey} className={this.props.className}>{this.props.children}</div>;
   }
 }
 
@@ -100,6 +101,7 @@ export function RouteErrorBoundary({ children }: { children: ReactNode }) {
 export default function ErrorBoundary({
   children,
   level = 'section',
+  className,
 }: ErrorBoundaryProps) {
-  return <Boundary level={level}>{children}</Boundary>;
+  return <Boundary level={level} className={className}>{children}</Boundary>;
 }

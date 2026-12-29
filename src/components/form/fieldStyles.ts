@@ -4,4 +4,4 @@ export const triggerClass = (open: boolean) =>
     open ? 'border-teal-500 ring-2 ring-teal-100' : 'border-gray-200 hover:border-teal-300'
   }`;
 
-export const popupClass = 'absolute start-0 top-full z-20 mt-2 rounded-xl border border-gray-200 bg-white shadow-lg';
+export const popupClass = 'absolute start-0 top-full z-50 mt-2 rounded-xl border border-gray-200 bg-white shadow-lg';

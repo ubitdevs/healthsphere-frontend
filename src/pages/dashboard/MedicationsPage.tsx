@@ -12,7 +12,7 @@ import LoadingSkeleton from '../../components/LoadingSkeleton';
 const severityBadge: Record<string, string> = {
   high: 'bg-red-100 text-red-700',
   moderate: 'bg-amber-100 text-amber-800',
-  low: 'bg-gray-100 text-gray-700',
+  low: 'bg-slate-100 text-slate-700',
 };
 
 interface Reminder {
@@ -158,7 +158,7 @@ export default function MedicationsPage() {
           className="card"
         >
           <div className="flex items-center justify-between mb-4">
-            <h2 className="font-semibold text-gray-900 flex items-center gap-2">
+            <h2 className="font-semibold text-slate-900 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-yellow-600" /> {t('pages.medications.interactionChecker')}
             </h2>
             <button onClick={checkInteractions} disabled={checking || listed.length === 0} className="btn-primary text-sm !py-2">
@@ -201,8 +201,22 @@ export default function MedicationsPage() {
                     <div dir="auto" className="text-sm text-amber-900">{w}</div>
                   </div>
                 ))}
-                <p className="text-xs text-gray-700">{t('mlSafety.limitedNotice')}</p>
-                <p className="text-xs text-gray-600">{t('aiOutput.disclaimer')}</p>
+                {interactions.aiSummary && (
+                  <div className="bg-teal-50 border border-teal-200 rounded-xl p-3 text-xs text-teal-900 leading-relaxed">
+                    <div className="font-semibold mb-0.5">Live Clinical Review</div>
+                    <div>{interactions.aiSummary}</div>
+                  </div>
+                )}
+                {interactions.sources?.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
+                    <span>Verified via:</span>
+                    {interactions.sources.map((src: string) => (
+                      <span key={src} className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 font-medium">{src}</span>
+                    ))}
+                  </div>
+                )}
+                <p className="text-xs text-slate-700">{t('mlSafety.limitedNotice')}</p>
+                <p className="text-xs text-slate-600">{t('aiOutput.disclaimer')}</p>
               </motion.div>
             )}
           </AnimatePresence>
@@ -219,12 +233,12 @@ export default function MedicationsPage() {
                 className={`card flex items-center justify-between ${!rem.isActive ? 'opacity-50' : ''}`}
               >
                 <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${rem.isActive ? 'bg-teal-50' : 'bg-gray-100'}`}>
-                    <Pill className={`w-5 h-5 ${rem.isActive ? 'text-teal-600' : 'text-gray-400'}`} />
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${rem.isActive ? 'bg-teal-50' : 'bg-slate-100'}`}>
+                    <Pill className={`w-5 h-5 ${rem.isActive ? 'text-teal-600' : 'text-slate-400'}`} />
                   </div>
                   <div>
-                    <div className="font-medium text-gray-900">{rem.medication}</div>
-                    <div className="text-xs text-gray-500 mt-0.5 flex items-center gap-2">
+                    <div className="font-medium text-slate-900">{rem.medication}</div>
+                    <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
                       <span>{rem.dosage}</span>
                       <span>•</span>
                       <span>{t(`coverage.medications.frequency.${rem.frequency}`, { defaultValue: rem.frequency })}</span>
@@ -234,18 +248,28 @@ export default function MedicationsPage() {
                       </span>
                     </div>
                     {rem.notes && (
-                      <div className="text-xs text-gray-400 mt-0.5 italic">{rem.notes}</div>
+                      <div className="text-xs text-slate-400 mt-0.5 italic">{rem.notes}</div>
                     )}
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
+                    type="button"
+                    role="switch"
+                    aria-checked={rem.isActive}
+                    aria-label={`${rem.isActive ? 'Disable' : 'Enable'} reminder for ${rem.medication}`}
                     onClick={() => toggleReminder(rem)}
-                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${rem.isActive ? 'bg-teal-600' : 'bg-gray-300'}`}
+                    className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${rem.isActive ? 'bg-teal-600' : 'bg-slate-300'}`}
                   >
                     <span className={`inline-block h-4 w-4 rounded-full bg-white transition-transform ${rem.isActive ? 'translate-x-6' : 'translate-x-1'}`} />
                   </button>
-                  <button onClick={() => deleteReminder(rem.id)} className="p-1.5 rounded-lg hover:bg-red-50 text-gray-400 hover:text-red-600">
+                  <button
+                    type="button"
+                    aria-label={`Delete reminder for ${rem.medication}`}
+                    title={`Delete ${rem.medication}`}
+                    onClick={() => deleteReminder(rem.id)}
+                    className="p-1.5 rounded-lg hover:bg-red-50 text-slate-400 hover:text-red-600"
+                  >
                     <Trash2 className="w-4 h-4" />
                   </button>
                 </div>
@@ -272,7 +296,9 @@ export default function MedicationsPage() {
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-bold">{t('coverage.medications.addTitle')}</h2>
-                  <button onClick={() => setShowAdd(false)}><X className="w-5 h-5 text-gray-400" /></button>
+                  <button type="button" aria-label={t('common.close')} onClick={() => setShowAdd(false)} className="p-1 rounded-lg hover:bg-slate-100">
+                    <X className="w-5 h-5 text-slate-500" />
+                  </button>
                 </div>
                 <div className="space-y-3">
                   <input

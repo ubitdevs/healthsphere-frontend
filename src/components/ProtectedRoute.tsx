@@ -17,7 +17,7 @@ export function ProtectedRoute({ children, roles }: Props) {
   // Show spinner while checking auth
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 p-6" role="status" aria-label={t('loading.label')}>
+      <div className="min-h-screen bg-slate-50 p-6" role="status" aria-label={t('loading.label')}>
         <LoadingSkeleton variant="dashboard" className="mx-auto max-w-5xl pt-12" />
       </div>
     );

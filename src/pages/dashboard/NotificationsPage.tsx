@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
 import DashboardPageHero from '../../components/DashboardPageHero';
 import { useAuth } from '../../contexts/AuthContext';
 import { notificationsApi } from '../../api/endpoints';
 import { onNotification } from '../../lib/socket';
-import { Bell, CheckCircle, Info, AlertTriangle, XCircle, Clock, Inbox } from 'lucide-react';
+import { CheckCircle, Info, AlertTriangle, XCircle, Clock, Inbox, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import LoadingSkeleton from '../../components/LoadingSkeleton';
+import { emitNotificationsUpdated, formatNotificationLinkLabel } from '../../utils/formatters';
 
 interface Notification {
   id: string;
@@ -71,7 +73,9 @@ export default function NotificationsPage() {
     try {
       await notificationsApi.markRead(id);
       setNotifications((items) => items.map((n) => n.id === id ? { ...n, isRead: true } : n));
-      setUnreadCount(updated.filter((n) => !n.isRead).length);
+      const remaining = updated.filter((n) => !n.isRead).length;
+      setUnreadCount(remaining);
+      emitNotificationsUpdated(remaining);
       await loadUnreadCount(updated);
     } catch (err) {
       console.error('Failed to mark notification as read:', err);
@@ -85,6 +89,7 @@ export default function NotificationsPage() {
       await notificationsApi.markAllRead();
       setNotifications((items) => items.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
+      emitNotificationsUpdated(0);
       await loadUnreadCount(updated);
     } catch (err) {
       console.error('Failed to mark all notifications as read:', err);
@@ -139,18 +144,26 @@ export default function NotificationsPage() {
 
         <DashboardPageHero
           title={t('pages.notifications.title')}
-          subtitle={t('pages.notifications.description')}
-          actions={unreadCount > 0 && (
-            <button onClick={markAllRead} className="btn-secondary text-sm">
+          subtitle={
+            role === 'clinician'
+              ? 'Stay up to date with patient alerts, appointments, and clinical updates.'
+              : role === 'admin'
+                ? 'Monitor platform alerts, inquiries, and operational notifications.'
+                : t('pages.notifications.description')
+          }
+          actions={unreadCount > 0 ? (
+            <button type="button" onClick={markAllRead} className="btn-secondary text-sm">
               {t('common.markAllRead')}
             </button>
-          )}
+          ) : undefined}
         />
 
         <div className="space-y-2">
           <AnimatePresence>
             {notifications.map((notif) => {
               const link = safeLink(notif.link);
+              const isExternal = link ? /^https?:\/\//i.test(link) : false;
+              const linkLabel = formatNotificationLinkLabel(link);
               return (
                 <motion.div
                   key={notif.id}
@@ -165,22 +178,39 @@ export default function NotificationsPage() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-semibold text-gray-900">{notif.title}</h3>
+                        <h3 className="text-sm font-semibold text-ink-900">
+                          {notif.title.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/gu, '')}
+                        </h3>
                         {!notif.isRead && <span className="w-2 h-2 bg-teal-500 rounded-full animate-pulse" />}
                       </div>
-                      <p className="text-sm text-gray-600 mt-0.5">{notif.body}</p>
+                      <p className="text-sm text-slate-600 mt-0.5">{notif.body}</p>
                       {link && (
-                        <a
-                          href={link}
-                          onClick={(e) => e.stopPropagation()}
-                          className="mt-1 block max-w-full truncate text-xs text-teal-600 hover:underline"
-                        >
-                          {link}
-                        </a>
+                        isExternal ? (
+                          <a
+                            href={link}
+                            target="_blank"
+                            rel="noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-teal-600 hover:text-teal-700 hover:underline"
+                          >
+                            {linkLabel} <ArrowRight className="w-3 h-3" />
+                          </a>
+                        ) : (
+                          <Link
+                            to={link}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (!notif.isRead) void markRead(notif.id);
+                            }}
+                            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-teal-600 hover:text-teal-700 hover:underline"
+                          >
+                            {linkLabel} <ArrowRight className="w-3 h-3" />
+                          </Link>
+                        )
                       )}
                       <div className="flex items-center gap-2 mt-1.5">
-                        <Clock className="w-3 h-3 text-gray-400" />
-                        <span className="text-xs text-gray-400">
+                        <Clock className="w-3 h-3 text-slate-400" />
+                        <span className="text-xs text-slate-400">
                           {new Date(notif.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                           {' '}at{' '}
                           {new Date(notif.createdAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}
@@ -196,8 +226,8 @@ export default function NotificationsPage() {
 
         {notifications.length === 0 && (
           <div className="text-center py-16 card">
-            <Inbox className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500">{t('common.noNotifications')}</p>
+            <Inbox className="w-12 h-12 text-slate-300 mx-auto mb-3" />
+            <p className="text-slate-500">{t('common.noNotifications')}</p>
           </div>
         )}
       </div>
